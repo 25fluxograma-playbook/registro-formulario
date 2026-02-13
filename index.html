@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Registro de Evidências · CSIRT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        /* Container principal - igual ao PDF */
+        .form-container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin: 0 auto;
+        }
+        
+        /* Cabeçalho exatamente como no PDF */
+        .header {
+            background: #282850;
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 3px solid #5d7784;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        .header h2 {
+            font-size: 20px;
+            font-weight: normal;
+            margin: 8px 0 0 0;
+            opacity: 0.9;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        /* Conteúdo principal */
+        .content {
+            padding: 30px;
+            background: white;
+        }
+        
+        /* Títulos das seções - estilo PDF */
+        .section-title {
+            background: #282850;
+            color: white;
+            padding: 10px 15px;
+            margin: 25px 0 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            border-left: 5px solid #5d7784;
+        }
+        
+        .section-subtitle {
+            font-size: 16px;
+            font-weight: bold;
+            color: #282850;
+            margin: 20px 0 10px 0;
+            font-family: Arial, sans-serif;
+            border-bottom: 1px solid #282850;
+            padding-bottom: 5px;
+        }
+        
+        /* Texto descritivo - igual PDF */
+        .description-text {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+        
+        /* Grid para campos lado a lado */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .col-2 {
+            flex: 1 1 calc(50% - 10px);
+            min-width: 250px;
+        }
+        
+        .col-3 {
+            flex: 1 1 calc(33.333% - 14px);
+            min-width: 200px;
+        }
+        
+        .col-4 {
+            flex: 1 1 calc(25% - 15px);
+            min-width: 180px;
+        }
+        
+        /* Campos do formulário */
+        .field-group {
+            margin-bottom: 15px;
+        }
+        
+        .field-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #282850;
+            margin-bottom: 5px;
+            font-family: Arial, sans-serif;
+        }
+        
+        input[type="text"], 
+        input[type="date"], 
+        input[type="time"], 
+        input[type="datetime-local"],
+        select, 
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #999;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: white;
+            border-radius: 0;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #002B5C;
+            border-color: #002B5C;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Checkboxes e Radios no formato PDF */
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+        
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .checkbox-item input[type="checkbox"], 
+        .radio-item input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        /* Linha horizontal */
+        hr {
+            border: none;
+            border-top: 2px solid #282850;
+            margin: 30px 0 20px 0;
+        }
+        
+        /* Campos forenses adicionais */
+        .forensic-box {
+            background: #f8f9fa;
+            border: 1px solid #282850;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        /* Botão de impressão */
+        .print-button {
+            background: #282850;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0;
+            border-radius: 0;
+            font-family: Arial, sans-serif;
+            border: 2px solid #5d7784;
+        }
+        
+        .print-button:hover {
+            background: #5d7784;
+        }
+        
+        /* Rodapé exatamente como no PDF */
+        .footer {
+            background: #282850;
+            color: white;
+            padding: 15px 30px;
+            font-size: 12px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            border-top: 3px solid #5d7784;
+        }
+        
+        /* Garantir fontes */
+        * {
+            font-family: Arial, sans-serif !important;
+        }
+        
+        /* Estilo de impressão - remove botões */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .form-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            
+            .checkbox-group, .radio-group {
+                background: none;
+                border: 1px solid #000;
+            }
+            
+            input, select, textarea {
+                border: 1px solid #000;
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <h1>FORMULÁRIO DE REGISTRO DE EVIDÊNCIAS</h1>
+            <h2>Plano de Respostas a Incidentes</h2>
+        </div>
+
+        <div class="content">
+            <!-- Texto introdutório -->
+            <div class="description-text">
+                O Formulário de Registro de Evidências é o documento mestre para a preservação pericial, assegurando a rastreabilidade desde o momento da extração até o armazenamento final. Ele utiliza algoritmos de integridade (Hash) para comprovar que os dados não sofreram manipulação, alinhando a operação técnica às exigências de transparência da LGPD.
+            </div>
+
+            <!-- Seção: Registros Iniciais -->
+            <div class="section-title">SEÇÃO PARA INÍCIO DOS REGISTROS INICIAIS</div>
+            
+            <div class="row">
+                <div class="col-3">
+                    <div class="field-group">
+                        <div class="field-label">Data:</div>
+                        <input type="date" value="2026-02-13" style="font-size: 14px;">
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field-group">
+                        <div class="field-label">Hora:</div>
+                        <input type="time" value="00:00" style="font-size: 14px;">
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field-group">
+                        <div class="field-label">Analista:</div>
+                        <input type="text" placeholder="--- Escreva o nome ---" style="font-size: 14px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-2">
+                    <div class="field-group">
+                        <div class="field-label">Hash preliminar:</div>
+                        <input type="text" placeholder="--- Hash encontrado ---" style="font-size: 14px;">
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="field-group">
+                        <div class="field-label">Formato do arquivo (Ex: .raw, .log, .img):</div>
+                        <input type="text" placeholder="Ex: .raw, .log, .img" style="font-size: 14px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fonte das evidências -->
+            <div class="section-title">FONTE DAS EVIDÊNCIAS</div>
+            
+            <div class="description-text">
+                Identifique a origem do alerta e o nível de severidade do incidente. Esta correlação é fundamental para validar a urgência da resposta e garantir que os recursos de contenção sejam aplicados nos ativos mais sensíveis da instituição.
+            </div>
+
+            <div class="row">
+                <div class="col-2">
+                    <div class="field-label">FONTE</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox"> SIEM</label>
+                        <label class="checkbox-item"><input type="checkbox"> USUÁRIO</label>
+                        <label class="checkbox-item"><input type="checkbox"> EXTERNO</label>
+                        <label class="checkbox-item"><input type="checkbox"> INTERNO</label>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="field-label">CRITICIDADE</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox"> CRÍTICO</label>
+                        <label class="checkbox-item"><input type="checkbox"> ALTO</label>
+                        <label class="checkbox-item"><input type="checkbox"> MÉDIO</label>
+                        <label class="checkbox-item"><input type="checkbox"> BAIXO</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLAYBOOK ASSOCIADO -->
+            <div class="section-title">PLAYBOOK ASSOCIADO</div>
+            
+            <div class="description-text">
+                A seleção do Playbook ativa os procedimentos operacionais padrão. Em incidentes complexos, múltiplos módulos podem ser combinados para uma contenção coordenada.
+            </div>
+
+            <div class="checkbox-group" style="margin-bottom: 20px;">
+                <label class="checkbox-item"><input type="checkbox"> A - Comprometimento de Contas</label>
+                <label class="checkbox-item"><input type="checkbox"> B - Comprometimento de Servidores</label>
+                <label class="checkbox-item"><input type="checkbox"> C - Vazamento de Informações</label>
+                <label class="checkbox-item"><input type="checkbox"> D - Ataques DoS/DDoS</label>
+            </div>
+
+            <!-- DESCRIÇÃO DOS ACONTECIMENTOS -->
+            <div class="section-title">DESCRIÇÃO DOS ACONTECIMENTOS</div>
+            
+            <div class="description-text">
+                Relate os fatos observados de forma cronológica e objetiva. Este registro é vital para a análise de causa raiz e servirá como base para o relatório de lições aprendidas e auditorias de conformidade.
+            </div>
+
+            <div class="field-group">
+                <textarea placeholder="Exemplo de descrição: Detectada exfiltração de dados volumosa via porta 443 originada do Servidor de Arquivos às 14:15. Ativado bloqueio imediato no firewall de borda." style="font-size: 14px; min-height: 120px;"></textarea>
+            </div>
+
+            <!-- CAMPOS FORENSES ADICIONAIS -->
+            <div class="section-title">DADOS FORENSES COMPLEMENTARES</div>
+            
+            <div class="forensic-box">
+                <div class="row">
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">TIMESTAMP DE DETECÇÃO (ISO)</div>
+                            <input type="datetime-local" placeholder="2026-02-13T14:15" value="">
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">TIMESTAMP DE INÍCIO DA RESPOSTA</div>
+                            <input type="datetime-local" placeholder="2026-02-13T14:30" value="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">EVIDÊNCIAS COLETADAS / CHAIN OF CUSTODY</div>
+                    <input type="text" placeholder="Ex: mem.dmp (SHA256: 3b2...), auth.log.gz, imagem do disco" style="margin-bottom: 10px;">
+                    <input type="text" placeholder="Ferramentas utilizadas: FTK Imager, Volatility, Wireshark">
+                </div>
+
+                <div class="row">
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">ANALISTA RESPONSÁVEL (Forense)</div>
+                            <input type="text" placeholder="Nome completo / matrícula">
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">HASH DAS EVIDÊNCIAS (SHA256)</div>
+                            <input type="text" placeholder="e3b0c44298fc1c149afbf4c8996fb92427ae41e4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">INDICADORES DE COMPROMISSO (IPs, domínios, hashes)</div>
+                    <div class="row">
+                        <div class="col-3">
+                            <input type="text" placeholder="IP malicioso"  placeholder="Ex: 192.0.2.45"   value="">
+                        </div>
+                        <div class="col-3">
+                            <input type="text" placeholder="Domínio"  placeholder="Ex: malicious.com"     value="">
+                        </div>
+                        <div class="col-3">
+                            <input type="text" placeholder="Hash de arquivo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">AÇÕES DE RESPOSTA (contenção / erradicação / recuperação)</div>
+                    <select style="margin-bottom: 10px;">
+                        <option selected>Selecione</option>
+                        <option>Isolamento do host, reset de senha, bloqueio de firewall</option>
+                        <option>Desconexão da rede, revogação de tokens, análise de memória</option>
+                        <option>Bloqueio de IPs no perímetro, rate-limiting, acionamento do provedor DDoS</option>
+                        <option>Reset de senhas em massa, ativação de MFA, revisão de logs</option>
+                        <option>Reimagem de servidores, validação de backups, escaneamento de rootkits</option>
+                    </select>
+                    <input type="text" placeholder="Complemento manual (se necessário)">
+                </div>
+
+                <div class="row">
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">TICKET / CASO RELACIONADO</div>
+                            <input type="text" placeholder="SEC-2026-0213" value="">
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">STATUS DO INCIDENTE</div>
+                            <select>
+                                <option selected>Selecione</option>
+                                <option>Novo</option>
+                                <option>Em investigação</option>
+                                <option>Contido</option>
+                                <option >Erradicado</option>
+                                <option>Fechado (pós-análise)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">USUÁRIOS/SISTEMAS ENVOLVIDOS</div>
+                            <input type="text" placeholder="Nome - cargo" value="">
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="field-group">
+                            <div class="field-label">IDENTIFICADOR DO INCIDENTE</div>
+                            <input type="text" placeholder="FNR-2026-0213-001"  value="" readonly style="background: #f0f0f0;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Botão de impressão -->
+            <div style="text-align: center;">
+                <button class="print-button" onclick="window.print()">
+                    IMPRIMIR / GERAR PDF
+                </button>
+            </div>
+
+            <div style="margin-top: 20px; font-size: 12px; color: #666; text-align: center;">
+                * Este formulário segue os padrões de resposta a incidentes e conformidade com a LGPD
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <div class="footer">
+            <p>CRIAÇÃO E IMPLEMENTAÇÃO DE  PLANO DE RESPOSTA A INCIDENTES E FORENSE</p>
+            <p style="margin-top: 5px; font-size: 10px;">FORMULÁRIO DE REGISTRO DE EVIDÊNCIAS - PRESERVAÇÃO PERICIAL</p>
+        </div>
+    </div>
+
+    <script>
+        // Script para garantir que o botão de impressão não apareça no PDF
+        // (já tratado pelo @media print no CSS)
+        
+        // Atualizar automaticamente campos de data/hora se necessário
+        window.onload = function() {
+            // Pega a data atual para preencher se vazio
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            
+            // Se o campo de data estiver vazio, preenche com a data atual
+            const dateField = document.querySelector('input[type="date"]');
+            if (dateField && !dateField.value) {
+                dateField.value = `${year}-${month}-${day}`;
+            }
+        };
+    </script>
+</body>
+</html>
